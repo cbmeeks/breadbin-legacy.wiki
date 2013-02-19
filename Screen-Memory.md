@@ -50,3 +50,14 @@ All addresses are relative to the video bank.  For example, using `Video Bank 1`
 | D018 | %xxxx101x | charmem | 2800
 | D018 | %xxxx110x | charmem | 3000
 | D018 | %xxxx111x | charmem | 3800
+
+
+## Setting Character Memory and Screen Memory Location
+
+Handy macro using `KickAssembler`.
+Just replace `screen` with the desired screen location and `charset` with the desired character set location.
+
+```asm
+LDA #[[screen & $3FFF] / 64] | [[charset & $3FFF] / 1024]
+STA $D018
+```
