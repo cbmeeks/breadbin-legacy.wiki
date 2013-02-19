@@ -17,6 +17,13 @@ LDA $DD00
 AND #%11111100
 ORA #%00000011
 STA $DD00
+
+// Video Bank 1
+LDA $DD00
+AND #%11111100
+ORA #%00000010
+STA $DD00
+
 ```
 
 ## Character Memory
