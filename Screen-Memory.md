@@ -1,6 +1,9 @@
 ## Video Bank
-All graphics for the VIC-II are relative to the current video bank.
-There are four video banks available to the Commodore 64 and only one bank can be active at a time.
+All graphics for the `VIC-II` are relative to the current video bank.
+
+There are four video banks available to the Commodore 64. 
+
+Only one bank can be active at a time and each bank is `16k` in size.  Which means the `VIC-II` can only access `16k` of graphics memory. Careful consideration should be in your design when choosing which bank to use for your game or demo.  
 
 | Address | Mask | Bank | Yields |
 |:-----|:----------|:-----|:----------|
