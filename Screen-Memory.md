@@ -10,6 +10,7 @@ There are four video banks available to the Commodore 64 and only one bank can b
 | DD00 | %xxxxxx00 | bank3 | C000 - FFFF
 
 ## Character Memory
+All addresses are relative to the video bank.  For example, using `Video Bank 1` and setting `D018` to `0800` yields character memory being located at `$4800`.
 
 | Address | Mask | Type | Yields |
 |:-----|:----------|:-----|:----------|
