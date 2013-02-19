@@ -1,4 +1,4 @@
-## Example 1
+## Turrican II *
 | Type | Start | End | Start | End | Bytes | K | Objects |
 |:------------------------------|:----------|:----------|----------:|----------:|----------:|----------:|----------:
 | Code & Some Data | 0900 | 87FF | 2304 | 34815 | 32512 | 31.8 | 
@@ -9,7 +9,7 @@
 | Sprites | D000 | FFBF | 53248 | 65471 | 12224 | 11.9 | 191.0
 | IRQ Vectors ** | FFFA | FFFF | 65530 | 65535 | 6 | 0.0 | 
 							
-\* Turrican 2 layout -- thanks to Lassee on Lemon64					
+\* Thanks to Lassee on `Lemon64`					
 \** BASIC and Kernal disabled
 
 ***
