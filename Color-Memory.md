@@ -7,8 +7,8 @@
 | MultiColor Mode | D016
 
 ## Enable MultiColor Mode
-
-    LDA $D016
-    ORA #16
-    STA $D016
-
+```
+LDA $D016
+ORA #16
+STA $D016
+```
