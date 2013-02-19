@@ -57,7 +57,7 @@ All addresses are relative to the video bank.  For example, using `Video Bank 1`
 
 ## Setting Character Memory and Screen Memory Location
 
-Handy macro using `KickAssembler`.
+The following `KickAssembler` macro makes it easy to switch banks. 
 Just replace `screen` with the desired screen location and `charset` with the desired character set location.
 
 ```asm
