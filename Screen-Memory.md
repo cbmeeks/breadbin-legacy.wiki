@@ -9,6 +9,16 @@ There are four video banks available to the Commodore 64 and only one bank can b
 | DD00 | %xxxxxx01 | bank2 | 8000 - BFFF
 | DD00 | %xxxxxx00 | bank3 | C000 - FFFF
 
+### How to change video banks
+
+```asm
+// Video Bank 0
+LDA $DD00
+AND #%11111100
+ORA #%00000011
+STA $DD00
+```
+
 ## Character Memory
 All addresses are relative to the video bank.  For example, using `Video Bank 1` and setting `D018` to `0800` yields character memory being located at `$4800`.
 
@@ -22,4 +32,3 @@ All addresses are relative to the video bank.  For example, using `Video Bank 1`
 | D018 | %xxxx101x | charmem | 2800
 | D018 | %xxxx110x | charmem | 3000
 | D018 | %xxxx111x | charmem | 3800
-
