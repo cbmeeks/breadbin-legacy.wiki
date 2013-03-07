@@ -111,7 +111,7 @@ One thing I propose is a mixture of RLE and no compression.  Basically a way to 
 
     $A0 $10 $10 $88 $10 $10 $10 $FE
 
-Now this time, let's designate a certain byte as a `flag`, a way of telling the drawing routine if we are in compression mode or not.  For simplicity, let's use the byte `$FF`.  So when the drawing routine encounters a $FF, it switches mode and goes into RLE drawing.  We loose one byte in our tiles doing this.  Meaning we can't have a tile number $FF.  But it's only one tile and there are ways around that.
+Now this time, let's designate a certain byte as a `flag`, a way of telling the drawing routine if we are in compression mode or not.  For simplicity, let's use the byte `$FF`.  So when the drawing routine encounters an $FF, it switches mode and goes into RLE drawing.  We loose one byte in our tiles doing this.  Meaning we can't have a tile number $FF.  But it's only one tile and there are ways around that.
 
     $A0 $FF $10 $02 $88 $FF $10 $03 $FE
 
@@ -121,7 +121,7 @@ This is pretty cool but how can we solve the problem of it being larger than the
 
     $A0 $10 $10 $88 $10 $10 $10 $FE
 
-Then the drawing routine would never detect a $FF and never switch to RLE mode.  So my algorithm wouldn't be very useful for that data.  However, let's look at this data:
+Then the drawing routine would never detect an $FF and never switch to RLE mode.  So my algorithm wouldn't be very useful for that data.  However, let's look at this data:
 
     $67 $88 $10 $10 $10 $10 $10 $10 $10 $10 $10 $10 $99 $10 $10 $10 $55 $99
 
