@@ -181,4 +181,78 @@ This seems more logical than trying to render a line of chars on each screen loc
 
 I'm hoping this logic will win in the end.  Having very large worlds to explore is why I want to make games in the first place.  :-)
 
+## Meta Tiles Part Deux 
+
+Another idea I have been toying with is what Metroid actually does.  Each room in Metroid starts off empty (all black) and contains only the meta tiles that the room needs.  The difference is that the meta tiles in Metroid contain a little more logic.  They are basically RLE mini-maps (or objects) that contain a position byte.
+
+I may get this format slightly wrong (going from memory), but it's something like:
+
+    $A3 $10 $03 $XX $XX
+
+Here, `$A3` is the position of the meta tile (in tiles) on screen.  $A3 converted to binary is `1010 0011`.  Bits 0-3 represent the Y position and bits 4-7 represent the X position.  So `1010` is a nybble and would be 12.  Then we take 12 and multiply by 16 (the size of a tile in Metroid...which is actually 2x2 chars/tiles) and you have an X position of 192.  But since we are talking chars (NES tiles) then the X position is 12.  The `0011` is 3 in decimal.  Which gives us a Y position of 3 * 16 = 48 pixels.  This was a pretty clever way of specifying a screen position in one byte.  But this won't work with the C64 because the NES resolution is 256x240 pixels.  The NES can only show 16x15 2x2 tiles.  So the math works out great.  But the C64 is 320x200.  It would work for the Y position but not the X because X can go over 256 pixels.
+
+Anyway, going back to our example, the next byte is $10.  This is the tile to repeat and the $03 is how many times to repeat it.  Now, the `$XX`'s are not real bytes.  I just can't remember what they are.  But basically, if the forth byte is not a certain value ($FF, I think) then drop down a row and continue the repeat again.
+
+So, like I said, that's not exactly how it's done but pretty close.  This Metroid/NES version of meta tiles is more dynamic.  But the beauty is that you could fill an entire screen with only one meta tile.  So only 4, or maybe 5 bytes and you have an entire screen.  Now that's **compression**!
+
+The point to take from this is that all rooms would be empty and take `0` bytes.  Then, we add only the objects that are needed to make it not empty.  So a room with only a floor would be extremely small.  Especially if you used a large meta tile.  But this reduces flexibility.
+
+I would like to play on this idea a little.  Warning, entering brainstorm mode here!
+
+I like the idea of a mini-map in a meta tile.  What if I applied my algorithm to meta tiles?  Take this sample room:
+
+    $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 
+    $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 
+    $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 
+    $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 
+    $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 
+    $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 $00 
+    $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 
+    $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 
+    $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 
+    $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 $10 $1B $AA $55 $66 
+
+Again, we have a repeating pattern of `$10 $1B $AA $55 $66`.  So we define meta tile $01 as:
+
+    $10 $1B $AA $55 $66    (meta tile 1)
+
+But notice our thick ceiling/floor is four tiles in height.  Leaving us with a tiny 2 tile passageway.  Not very useful unless you are rolled into a ball.  ;-)  But you get the point.  Or, the `$00` tiles could be grass and Link is walking down a very narrow path.
+
+Anyway, using our original compression, we would come up with:
+
+    $FD $01 $04
+    $FD $01 $04
+    $FD $01 $04
+    $FD $01 $04
+    $FF $00 $14
+    $FF $00 $14
+    $FD $01 $04
+    $FD $01 $04
+    $FD $01 $04
+    $FD $01 $04
+
+That room would only be 30 bytes.  Now this is assuming our drawing routine is row based and doesn't wrap.  If we could change it to wrap to the next line, which we probably should, then it would be:
+
+    $FD $01 $10
+    $FF $00 $28
+    $FD $01 $10
+
+Wow.  9 bytes.  $FD tells us we are in RLE meta tile mode, $01 is the meta tile and $10 is 16 in decimal.  So 16 meta tiles of 5 tiles each yields 80 tiles drawn from upper left to the middle.  Then we repeat tile $00 40 times ($28 = 40 decimal) and then do the floor like the ceiling.
+
+So is it worth altering our simple, static meta tiles?  Can we really beat 9 bytes?  I think at this point, it really comes down to the game.  
+
+Let's look at this map ($ omitted):
+
+    01 01 05 01 05 01 01 01 01 01 01 01 01 01 01 01 01 04 04 01 
+    00 00 00 00 00 00 00 00 01 05 01 04 01 01 01 04 01 04 01 01 
+    00 00 00 00 00 00 00 00 00 01 01 01 01 04 04 01 04 04 03 01 
+    00 00 00 00 00 00 00 00 00 01 01 01 01 01 01 02 02 02 02 01 
+    05 01 01 00 00 00 00 00 00 00 00 01 01 01 01 04 01 04 03 05 
+    01 01 04 04 01 00 00 00 00 00 00 00 00 00 01 01 01 01 01 01 
+    01 04 01 04 01 00 0A 0B 00 00 00 00 00 00 00 00 00 00 00 00 
+    05 01 01 01 01 01 04 01 01 01 05 01 05 00 00 00 00 00 00 00 
+    01 01 01 04 01 01 01 04 01 04 01 01 01 04 01 01 01 01 01 01 
+    01 04 01 01 01 01 01 01 01 01 01 04 01 01 01 01 04 01 01 05 
+
+
 _ ... more coming soon ... _
