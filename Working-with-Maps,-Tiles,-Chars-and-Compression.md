@@ -135,7 +135,7 @@ That's 14 bytes.  Better than 18.  RLE actually worked this time.  But let's try
 
 That's 11 bytes.  Even better.  ;-)  So I beat RLE and will every time.  However, the compression program now has to be a little more complex.  But this isn't a problem because I wouldn't put this on the 6502.  This would be a Java or Ruby (or whatever) program that would read your map files and produce this.  Of course, your drawing routine (in 6502 ASM) needs to be able to switch between repeating and non-repeating.  But this can be handled later.  Notice that the second set of $10 repeated three times.  We could have used $FF $10 $03 but it's not worth the effort because we now switch to RLE and take a little hit for that to yield the same effect.  This is where your compression program comes in.  You could even tweak it so that maybe you don't switch to RLE mode unless you have 5 or 6 tiles repeating.  Doing so reduces the effectiveness of the compression, though.  
 
-I think this is a good balance between RLE and no compression.  If you compression program (hopefully provided later) is good, then your maps will never get larger.  They might stay 200 bytes per screen, but at least they won't grow.
+I think this is a good balance between RLE and no compression.  If your compression program (hopefully provided later) is good, then your maps will never get larger.  They might stay 200 bytes per screen, but at least they won't grow.
 
 Now, how can we take this further?
 
