@@ -1,3 +1,6 @@
+## Defaults
+The default screen location when you power on your Commodore 64 is `0400` to `07E7` (`1024` to `2023`).  Which is `1,000` bytes.  
+
 ## Video Bank
 All graphics for the `VIC-II` are relative to the current video bank.
 
