@@ -9,7 +9,7 @@
 | Sprites | D000 | FFBF | 53248 | 65471 | 12224 | 11.9 | 191.0
 | IRQ Vectors ** | FFFA | FFFF | 65530 | 65535 | 6 | 0.0 | 
 							
-\* Thanks to Lassee on `Lemon64` for this information. 					
+\* Thanks to `Lassee` on `Lemon64` for this information. 					
 \** BASIC and Kernal disabled
 
 ***
