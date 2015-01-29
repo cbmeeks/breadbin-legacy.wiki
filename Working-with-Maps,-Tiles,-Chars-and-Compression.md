@@ -67,9 +67,10 @@ For example, in 51 Pegasus, we could have a room that contains that meta tile on
 
     T = 20 x 6 = 120 bytes
     M (ceiling) = 5 x 1 = 5 bytes
-    125 bytes representing a screen of 40x20 chars (20x10 tiles).
+    M (floor) = 5 x 1 = 5 bytes
+    130 bytes representing a screen of 40x20 chars (20x10 tiles).
 
-125 bytes for that screen is a pretty good savings over 200 for the normal 20x10 tiles.  Granted, we now have a meta tiles table.  But the top and bottom meta tiles would only cost 8 bytes of memory (which represents 4x2 tiles).  So one byte to represent 32 chars.  :-)
+130 bytes for that screen is a pretty good savings over 200 for the normal 20x10 tiles.  Granted, we now have a meta tiles table.  But the top and bottom meta tiles would only cost 8 bytes of memory (which represents 4x2 tiles).  So one byte to represent 32 chars.  :-)
 
 Now, that of course means our map just got pretty narrow with only 6 tiles (12 chars) of usable game space.  But this could work in some maps.  And with a good map drawing routine, you can mix and match all you want.
 
