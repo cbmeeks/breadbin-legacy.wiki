@@ -1,3 +1,5 @@
+There is no universal memory allocation scheme that works with every game or demo.  Below are some suggested memory mappings that might be beneficial to know or inspire you to use in your own projects.
+
 ## Example 1 (Turrican II) *
 | Type | Start | End | Start | End | Bytes | K | Objects |
 |:------------------------------|:----------|:----------|----------:|----------:|----------:|----------:|----------:
