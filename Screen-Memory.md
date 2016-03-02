@@ -1,13 +1,14 @@
 ## Defaults
-The default screen location when you power on your Commodore 64 is `$0400` to `$07E7` (`1024` to `2023` decimal).
-Which is `1,000` bytes.  
+The default screen location when you power on your Commodore 64 is `0400` to `07E7` (`1024` to `2023` decimal).
+
+Which is `1,000` bytes.
 
 ## Video Bank
 All graphics for the `VIC-II` are relative to the current video bank.
 
 There are four video banks available to the Commodore 64.
 
-Only one bank can be active at a time and each bank is `16KB` in size.  Which means the `VIC-II` can only access `16KB` of graphics memory. Careful consideration should be in your design when choosing which bank to use for your game or demo.  
+Only one bank can be active at a time and each bank is `16KB` in size.  Which means the `VIC-II` can only access `16KB` of graphics memory. Careful consideration should be in your design when choosing which bank(s) to use for your game or demo.  
 
 | Address | Mask | Bank | Yields |
 |:-----|:----------|:-----|:----------|
@@ -45,7 +46,7 @@ STA $DD00
 ```
 
 ## Character Memory
-All addresses are relative to the video bank.  For example, using `Video Bank 1` and setting `D018` to `0800` yields character memory being located at `$4800`.
+All addresses are relative to the video bank.  For example, using `Video Bank 1` and setting `D018` to `0800` yields character memory being located at `4800`.
 
 | Address | Mask | Type | Yields |
 |:-----|:----------|:-----|:----------|
