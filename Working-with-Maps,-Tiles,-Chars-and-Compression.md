@@ -1,20 +1,20 @@
 ## About
 
-My game programming typically leans towards platformer games like Metroid or Contra.  Another personal favorite (in both style and fun game) is the original Legend of Zelda.  Zelda isn't a platformer (meaning, it's not a "run and jump" game) but an overhead game.
+My game programming typically leans towards platformer games like `Metroid` or `Contra`.  Another personal favorite (in both style and fun) is the original `Legend of Zelda`.  Zelda isn't a platformer, meaning, it's not a "run and jump" game but an overhead game.
 
-One thing you will notice is that each game I mentioned is a `Nintendo Entertainment System` (NES) classic.  Yes, I am a huge NES fan.  I always felt the `Commodore 64` was severely lacking in some of the block-buster titles the NES had.
+One thing you will notice is that each game I mentioned is a `Nintendo Entertainment System` (NES) classic.  Yes, I am a huge NES fan.  I always felt the `Commodore 64` was severely lacking in some of the block-buster titles the NES had.  But that's a topic for a later date.
 
 Anyway, it has been my mission to create some of these games for the C64.  Not really port them, but to make games that are similar in style and play-ability.  The focus of this document is to provide ideas I have for storing, drawing and compressing maps for the Commodore 64.  At first, these are ideas on paper only.  With a little pseudo code mixed in.  I hope to eventually provide some real working code.  So consider this a work in progress.  Oh, and since I am in the US, I will be `NTSC` biased.  :-)
 
-Also, most of my documents are for a game I am working on called `51 Pegasus`.  I may never finish it.  It's not like I make a living making Commodore 64 games.  lol  (but that would be awesome!!!).
+Also, most of my documents are for a game I am working on called `51 Pegasus`.  I may never finish it.  It's not like I make a living making Commodore 64 games.  LOL (but that would be awesome!!!)
 
-So many of the things I talk about may not apply to your game but hopefully, will help you out.
+So, many of the things I talk about may not apply to your game but hopefully it will be helpful to some degree.
 
 ## Characters (Chars)
 
 The C64 has a screen resolution of 320x200 pixels.  There are plenty of documents out there explaining the different screen modes so I won't go into those here.  But it's safe to say that out of that resolution, we get 40x25 characters on screen.  Each character being 8x8 pixels.  A character, or `char` for short, is simply an image that represents what you see on screen.  Such as the letter 'A' or `8`.  When you first power up your C64, you immediately see a blinking cursor and some text on the screen.  Each letter and number you see represent one char.
 
-Fortunately, we can change the appearance of all of the characters you display on screen.  Doing so allows us to create virtual worlds to play in.
+Fortunately, we can change the appearance of all of the characters you see on screen.  Doing so allows us to create virtual worlds to play in.  We're all familiar with the built-in `PETSCII` character set which contains some really neat characters like a heart, diamond, etc.  And even though there have been many games created with them, they aren't very appealing to more "professional" games.  That's why most game developers change the way they look.  So instead of the letter `A` looking like an "A", it can be changed to look like a small energy tank.  Or be a part of a larger set representing a large energy tanks.  It's still the letter `A` as far as the computer is concerned.  It just looks different.
 
 Unfortunately, however, we only have 256 characters we can change.  Which limits how detailed our maps can be.  We could always drop into a hi-res multi-color mode but doing so takes a large amount of memory (for the C64) and limits other things we can do.  Such as making scrolling or different maps very difficult.
 
@@ -22,21 +22,19 @@ _... more to come on chars ..._
 
 ## Tiles
 
-Some of the earliest game programmers discovered that in order to make dynamic and large virtual worlds, you can combine chars together to form tiles.  If you will look at NES and C64 games, you will typically find that many of the screens (scrolling or not) tend to be made up of repeating blocks of images.  
+Some of the earliest game programmers discovered that in order to make dynamic and large virtual worlds, you can combine chars together to form tiles.  If you look at NES and C64 games, you will typically find that many of the screens (scrolling or not) tend to be made up of repeating blocks of images.  
 
 _ ... insert images here ..._
 
 So while building a map for the C64 using 40x25 chars would allow some incredibly detailed worlds, you would quickly run out of memory and CPU time drawing such maps.  Also, I wanted to point out that I say `chars` when referring to the characters of the C64 screen and `tiles` when referring to a group of C64 chars.  However, in the NES world, `tiles` are the same as `chars`.  So an 8x8 char on the C64 is the same as an 8x8 tile on the NES.  It's really the same thing on both, just two different terminologies.
 
-So by creating tiles made up of smaller chars, we can reduce the amount of memory to draw our maps with only a slight lose in detail.  A good artist (which I am not) can make these tiles appear to be very detailed while at the same time avoiding the appearance of repeating tiles.  But hey, it's an 8-bit game.  If you want giga-textures then go play a PS3.  ;-)
+By creating tiles made up of smaller chars, we can reduce the amount of memory to draw our maps with only a slight loss in detail.  A good artist (which I am not) can make these tiles appear to be very detailed while at the same time avoiding the appearance of repeating tiles.  But hey, it's an 8-bit machine.  If you want giga-textures then go play a PS4.  ;-)
 
-A tile can be any virtual size.  If you wanted, you could represent a tile by combining 4 chars horizontally and 3 chars vertically.  Giving you 12 chars for that one `tile`.  However, 8-bit computers work better with even numbers.  And it's considered best practice to make your tiles a multiple of 2 on both the horizontal and vertical sides.  Also, it's typically customary to make your tiles square.  So a 2x2 char tile is common, 4x4, etc.  However, there are always exceptions and some games use 5x5 chars for their tiles.  So it's up to you.  
+A tile can be virtually any size.  If you wanted, you could represent a tile by combining 4 chars horizontally and 3 chars vertically.  Giving you 12 chars for that one `tile`.  However, 8-bit computers work better with even numbers.  And it's considered best practice to make your tiles a multiple of 2 on both the horizontal and vertical sides.  It's typically customary to make your tiles square.  A 2x2 char tile is common, 4x4, etc.  There are always exceptions and some games use 5x5 chars for their tiles.  So it's up to you.  There is no "right" or "wrong" way to represent your tiles.
 
-I personally prefer 2x2 char tiles on the C64 (the NES would be 2x2 "tiles" that make up a larger tile).  But 4x4 char tiles are also popular.  So that means each tile will be 4 bytes in size.  So while a char is only 1 byte, you have many more to manage.  So by using a 2x2 char tile, you are storing less information.
+I personally prefer 2x2 char tiles on the C64.  But 4x4 char tiles are also popular.  That means each tile will be 4 bytes in size.  The larger your tiles are, the fewer of them you can fit onto a screen at one time.  However, larger tiles also mean less memory required for each screen.  Smaller tiles allow much more detail per screen at the cost of more memory.
 
-The larger your tiles are, the less you store.  But you start running into a threshold of size vs. detail and complexity.  So a very large tile of 8x8 or 16x16 wouldn't allow you to have many of them.  And, your maps would suffer.  Unless you had some unusual game.  Which is why I think 2x2 or 4x4 is the best trade off.
-
-Now, going back to the resolution of the C64, we again have 320x200 pixels.  Which gives us 40x25 chars.  So if we assume a 2x2 char tile, that means we can get 20x12.5 tiles on the screen.  12.5?  Yeah, 25 characters tall / 2 chars would give us 12 1/2 tiles.  I don't like half-tiles so I would limit it to a resolution of 40x24 chars yielding 20x12 tiles.  What do we do with the extra row of chars?  That can be used for status information, scores, energy, etc.
+Going back to the resolution of the C64, we again have 320x200 pixels.  Which gives us 40x25 chars.  So if we assume a 2x2 char tile, that means we can get 20x12.5 tiles on the screen.  12.5?  Yeah, 25 characters tall / 2 chars would give us 12 1/2 tiles.  I don't like half-tiles so I would limit it to a resolution of 40x24 chars yielding 20x12 tiles.  What do we do with the extra row of chars?  That can be used for status information, scores, energy, etc.
 
 Now, instead of taking 960 bytes per screen (40 x 24 chars), we now have 240 bytes (20 x 12 tiles).  240 bytes is much less than 960 but on the C64, even 240 bytes is a lot of memory.
 
